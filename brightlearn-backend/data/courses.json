@@ -1,0 +1,20 @@
+[
+  {
+    "id": "cs101",
+    "title": "Intro to Computer Science",
+    "category": "Technology",
+    "length": "4 weeks",
+    "level": "Beginner",
+    "price": 0,
+    "thumbnail": "images/projectmanagement.PNG"
+  },
+  {
+    "id": "pm201",
+    "title": "Project Management Fundamentals",
+    "category": "Business",
+    "length": "6 weeks",
+    "level": "Intermediate",
+    "price": 49,
+    "thumbnail": "images/projectmanagement.PNG"
+  }
+]

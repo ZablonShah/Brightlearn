@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Blog Post — BrightLearn</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --accent: #275EFE;
+      --accent-2: #06b6d4;
+      --muted: #94a3b8;
+      --radius: 12px;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background-color: #f5f6fa;
+    }
+
+    header, footer {
+      background: #0b0c10;
+      color: #fff;
+      padding: 1rem 2rem;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header .logo div:first-child {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+    }
+
+    header nav a:hover {
+      color: var(--accent-2);
+    }
+
+    /* Background covers main content area only */
+    main {
+      flex: 1;
+      background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), 
+                        url('https://images.unsplash.com/photo-1555431189-0fabf2667795?auto=format&fit=crop&w=1950&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      padding: 60px 20px;
+      color: white;
+    }
+
+    main .content {
+      max-width: 900px;
+      margin: 0 auto;
+      background: rgba(0,0,0,0.5);
+      padding: 30px;
+      border-radius: var(--radius);
+      backdrop-filter: blur(4px);
+    }
+
+    main img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: var(--radius);
+    }
+
+    h1 {
+      margin-top: 16px;
+      font-size: 2rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background: #0b0c10;
+      border-top: 2px solid #1e293b;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      color: #cbd5e1;
+    }
+
+    @media (max-width: 700px) {
+      footer .container {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header container">
+    <div class="logo">
+      <div>B</div>
+      <div><strong>BrightLearn</strong></div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="blog.html">Blog</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="content">
+      <div id="post"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div style="font-weight:700">BrightLearn</div>
+        <p class="muted">© <span id="year"></span> BrightLearn. All rights reserved.</p>
+      </div>
+      <div class="muted">Contact: hello@brightlearn.example</div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="blog.js"></script>
+  <script>
+    // Get query parameter by name
+    function qs(k) { return new URLSearchParams(location.search).get(k); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      const id = qs('id') || 'p1';
+      const p = typeof getPostById === 'function' ? getPostById(id) : null;
+      const out = document.getElementById('post');
+
+      if (!p) {
+        out.innerHTML = '<p>Post not found.</p>';
+        return;
+      }
+
+      out.innerHTML = `
+        <img src="${p.thumb}" alt="${p.title}">
+        <h1>${p.title}</h1>
+       <div class="muted" style="color:#ccc; font-size:0.9rem; margin-bottom:12px;">${p.date}</div>
+
+        <article style="font-size:1rem; line-height:1.6; color:#e2e8f0; max-width:800px; margin:auto;">
+          <p style="margin-bottom:1em;">
+            At <strong>BrightLearn</strong>, we bring you insightful articles on modern learning strategies,
+            career growth, and technology trends shaping education today. In this post, we explore how learners
+            can combine online courses with real-world projects to build stronger portfolios, improve job readiness,
+            and stay ahead in a rapidly changing digital world.
+          </p>
+
+          <h2 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">Building Real-World Skills Through Online Learning Projects</h2>
+          <p style="margin-bottom:1em;">
+            At BrightLearn, we believe education should be more than theory — it should be transformation.
+            The digital age has made knowledge widely accessible, but real growth happens when learners apply
+            what they know in hands-on, real-world projects. That’s what separates passive learning from active mastery.
+          </p>
+
+          <h3 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">1. The Shift from Traditional Learning to Applied Learning</h3>
+          <p style="margin-bottom:1em;">
+            In the past, success in education was often measured by exams and memorization. Today, employers and educators
+            alike are recognizing that knowledge alone isn’t enough — what truly matters is how you apply it.
+            Online education platforms like BrightLearn are embracing this change by combining guided theory with
+            practical project work, enabling learners to test ideas, solve problems, and create tangible results that
+            demonstrate their abilities.
+          </p>
+
+          <h3 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">2. Why Real-World Projects Matter</h3>
+          <p style="margin-bottom:1em;">
+            When you work on real-world projects, you’re not just completing assignments — you’re simulating what professionals
+            actually do in their fields.
+          </p>
+
+          <ul style="margin:1em 0 1em 1.4em;">
+            <li style="margin-bottom:0.5em;"><strong>Portfolio Development:</strong> Each project you complete becomes a showcase of your skills — something you can share with employers, clients, or collaborators.</li>
+            <li style="margin-bottom:0.5em;"><strong>Confidence Building:</strong> Tackling real problems gives you the confidence to apply your skills outside the classroom.</li>
+            <li style="margin-bottom:0.5em;"><strong>Problem-Solving Mindset:</strong> Real projects rarely have one right answer. They teach you creativity, adaptability, and resourcefulness.</li>
+          </ul>
+
+          <p style="margin-bottom:1em;">
+            For instance, a BrightLearn student in the Web Development Bootcamp might build a full e-commerce website,
+            learning not just to code, but to plan features, design interfaces, and debug real errors — all experiences
+            that mirror a professional developer’s world.
+          </p>
+
+          <h3 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">3. Blending Online Courses with Mentorship</h3>
+          <p style="margin-bottom:1em;">
+            A key part of BrightLearn’s philosophy is mentorship. While self-paced learning offers flexibility,
+            having an expert guide provides clarity and accountability. Our mentors are industry professionals who
+            review student projects, give actionable feedback, and help learners align their work with real career goals.
+          </p>
+
+          <h3 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">4. The Career Edge of Practical Learning</h3>
+          <p style="margin-bottom:1em;">
+            Recruiters increasingly look beyond degrees; they want proof of ability. That’s why a portfolio of projects —
+            from data analysis dashboards to UX design prototypes — can often be more impressive than a résumé alone.
+            By combining BrightLearn’s structured courses with project-based learning, students not only learn
+            <em>what</em> to do but also <em>why</em> and <em>how</em> to do it effectively in real-world contexts.
+          </p>
+
+          <h3 style="color:#fff; margin-top:1.4em; margin-bottom:0.6em;">5. Looking Ahead</h3>
+          <p style="margin-bottom:1em;">
+            Education is evolving rapidly. Artificial Intelligence, automation, and global connectivity are reshaping industries,
+            and learners who can adapt and apply knowledge creatively will stand out. BrightLearn’s mission is to ensure every student
+            graduates not just informed, but empowered — with skills, confidence, and proof of their growth.
+          </p>
+
+          <p style="margin-bottom:1em;">
+            So whether you’re starting your career or upgrading your expertise, remember:
+            <strong>the best learning happens when you build, create, and apply.</strong>
+          </p>
+        </article>
+
+      `;
+    });
+  </script>
+</body>
+</html>

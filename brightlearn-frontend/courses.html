@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Courses — BrightLearn</title>
+  <style>
+    /* === Page Background === */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      background-image: url('courses.PNG'); /* 🔹 relative background path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #333;
+    }
+
+    /* === Header === */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 12px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #275EFE, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    nav a {
+      margin-right: 16px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #275EFE;
+    }
+
+    nav a.active {
+      color: #275EFE;
+      font-weight: bold;
+    }
+
+    /* === Main Content === */
+    main {
+      flex: 1; /* Pushes footer down */
+      padding: 60px 20px;
+      background-color: rgba(255, 255, 255, 0.9);
+      max-width: 1100px;
+      margin: 60px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #222;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .course-card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+
+    .course-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .course-card .content {
+      padding: 16px;
+    }
+
+    .course-card h3 {
+      margin: 0 0 8px 0;
+      color: #222;
+    }
+
+    .course-card p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* === Footer === */
+    footer {
+      background: #111;
+      color: #eee;
+      padding: 20px 40px;
+      text-align: center;
+      margin-top: auto; /* ensures footer stays at bottom */
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    footer small {
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 HEADER SECTION -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <div>BrightLearn</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html" class="active">Courses</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- 🔹 MAIN SECTION -->
+  <main>
+    <h1>Our Courses</h1>
+
+    <div class="courses-grid" id="courses-list">
+      <!-- Example Course Cards -->
+      <div class="course-card">
+        <img src="webdevelopment.PNG" alt="Web Development">
+        <div class="content">
+          <h3>Web Development</h3>
+          <p>Master HTML, CSS, JavaScript, and front-end frameworks to build real websites.</p>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <img src="datascience.PNG" alt="Data Science">
+        <div class="content">
+          <h3>Data Science</h3>
+          <p>Learn Python, data analysis, and machine learning for real-world applications.</p>
+        </div>
+      </div>
+
+      <div class="course-card">
+        <img src="cybersecurity.PNG" alt="Cybersecurity">
+        <div class="content">
+          <h3>Cybersecurity</h3>
+          <p>Understand network defense, ethical hacking, and system protection techniques.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🔹 FOOTER SECTION -->
+  <footer>
+    <div style="font-weight:700;font-size:18px">BrightLearn</div>
+    <p>Empowering learners through knowledge and technology.</p>
+    <small>© <span id="year"></span> BrightLearn. All rights reserved.</small>
+  </footer>
+
+  <!-- === JavaScript === -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

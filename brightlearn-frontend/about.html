@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About — BrightLearn</title>
+  <style>
+    /* === General Styles === */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-image: url('about.PNG'); /* 🔹 relative background image */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* === Header === */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo div:first-child {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #275EFE, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo div:last-child {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .logo div:last-child div:first-child {
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .logo div:last-child div:last-child {
+      font-size: 12px;
+      color: #555;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #275EFE;
+    }
+
+    nav a.active {
+      color: #275EFE;
+      font-weight: 600;
+    }
+
+    /* === Main Content === */
+    main {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.92);
+      margin: 40px auto;
+      padding: 40px;
+      max-width: 1000px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    main h1 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 16px;
+    }
+
+    main p {
+      text-align: center;
+      color: #555;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #222;
+    }
+
+    .card p {
+      color: #555;
+      font-size: 14px;
+    }
+
+    /* === Footer === */
+    footer {
+      background: #111;
+      color: #eee;
+      text-align: center;
+      padding: 16px 20px;
+      position: relative;
+      bottom: 0;
+      width: 100%;
+      margin-top: auto;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    footer div {
+      margin: 8px 0;
+    }
+
+    footer p {
+      margin: 0;
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 HEADER -->
+  <header>
+    <div class="logo">
+      <div>B</div>
+      <div>
+        <div>BrightLearn</div>
+        <div>Learn. Grow. Succeed.</div>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html" class="active">About</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- 🔹 MAIN CONTENT -->
+  <main>
+    <h1>About BrightLearn</h1>
+    <p>BrightLearn is an online academy focused on practical learning — guided courses, project-based assessments, and mentorship designed to help learners transition into technology and creative careers.</p>
+
+    <section class="grid-3">
+      <div class="card">
+        <h3>Our Mission</h3>
+        <p>To make skills-based education accessible and affordable to learners globally.</p>
+      </div>
+      <div class="card">
+        <h3>Our Approach</h3>
+        <p>Project-first learning with real feedback, peer review, and mentor support.</p>
+      </div>
+      <div class="card">
+        <h3>Outcomes</h3>
+        <p>Portfolio-ready projects, interview preparation, and access to hiring partners.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔹 FOOTER -->
+  <footer>
+    <div class="container">
+      <div>
+        <div style="font-weight:700;">BrightLearn</div>
+        <p>© <span id="year"></span> BrightLearn</p>
+      </div>
+      <div>
+        <div style="font-weight:700;">Contact</div>
+        <p>hello@brightlearn.example</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BrightLearn — Online Education for Everyone</title>
+  <meta name="description" content="BrightLearn — interactive courses, expert tutors, and learning paths for every student." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+
+  <style>
+    :root{
+      --accent:#275EFE;
+      --accent-2:#06b6d4;
+      --bg-overlay:rgba(10,11,16,0.55);
+      --muted:#6b7280;
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+
+    .hero-wrap{
+      min-height:70vh;
+      display:flex;
+      align-items:center;
+      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?auto=format&fit=crop&w=1950&q=80');
+      background-size:cover;
+      background-position:center center;
+      color:white;
+      padding:48px 24px;
+    }
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;background:rgba(255,255,255,0.02);backdrop-filter: blur(6px);position:sticky;top:0;z-index:50}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo .mark{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav a{color:rgba(255,255,255,0.95);text-decoration:none;margin-left:20px;font-weight:600}
+    nav a.cta{background:white;color:var(--accent);padding:10px 14px;border-radius:10px}
+
+    .container{max-width:1100px;margin:0 auto;width:100%}
+    .hero-content{display:flex;gap:36px;align-items:center;justify-content:space-between;width:100%}
+    .hero-left{max-width:640px}
+    h1{font-size:clamp(28px,4vw,48px);line-height:1.05;margin:0 0 12px}
+    p.lead{color:rgba(255,255,255,0.9);font-size:1.05rem;margin:0 0 20px}
+    .buttons{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white}
+    .btn-ghost{background:rgba(255,255,255,0.08);color:white}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+    .card{background:rgba(255,255,255,0.02);padding:18px;border-radius:12px}
+    .card h3{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    .preview{min-width:320px;background:rgba(255,255,255,0.04);padding:18px;border-radius:12px}
+    .preview img{width:100%;border-radius:10px;display:block}
+
+    main{padding:40px 24px}
+
+    footer{background:#0b0c10;color:#cbd5e1;padding:28px 24px}
+    .footer-grid{max-width:1100px;margin:0 auto;display:flex;gap:20px;align-items:flex-start;justify-content:space-between}
+    .social a{margin-right:12px;color:inherit;text-decoration:none}
+
+    @media (max-width:900px){
+      .hero-content{flex-direction:column}
+      .features{grid-template-columns:1fr}
+      .preview{width:100%}
+      nav a{margin-left:12px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div class="logo">
+        <div class="mark">B</div>
+        <div>
+          <div style="font-weight:700">BrightLearn</div>
+          <div style="font-size:12px;color:var(--muted)">Learn. Grow. Succeed.</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="courses.html">Courses</a>
+        <a href="about.html">About</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a class="cta" href="login.html">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-wrap">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-left">
+          <h1>Interactive online courses taught by real educators.</h1>
+          <p class="lead">Join thousands of learners and get access to guided courses, hands-on projects, and one-on-one mentoring that helps you build real skills.</p>
+          <div class="buttons">
+            <a class="btn btn-primary" href="courses.html">Explore Courses</a>
+            <a class="btn btn-ghost" href="about.html">How it Works</a>
+          </div>
+
+          <div class="features">
+            <div class="card">
+              <h3>Certified tutors</h3>
+              <p class="muted">Work with vetted educators and industry professionals.</p>
+            </div>
+            <div class="card">
+              <h3>Hands-on projects</h3>
+              <p class="muted">Build a portfolio while you learn — real assignments, real feedback.</p>
+            </div>
+            <div class="card">
+              <h3>Flexible schedules</h3>
+              <p class="muted">Self-paced courses with live sessions to fit your life.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="preview">
+          <h3>Featured course</h3>
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=60" alt="Student working on laptop">
+          <p class="muted">Web Development Bootcamp — start from zero and build real websites.</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <strong>12 weeks</strong>
+            <a class="btn btn-primary" href="course-detail.html?id=wd-bootcamp" style="padding:8px 12px;font-size:0.95rem">Join Now</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section id="about">
+        <h2>Why BrightLearn?</h2>
+        <p class="muted">We combine modern pedagogy, active projects, and supportive mentors so learners can translate knowledge into real-world abilities.</p>
+        <p><a href="about.html" class="btn btn-primary">Learn more</a></p>
+      </section>
+
+      <section id="courses" style="margin-top:26px">
+        <h2>Popular categories</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px">
+          <div class="card">
+            <h4>Computer Science</h4>
+            <p class="muted">Algorithms, systems, AI and software engineering tracks.</p>
+          </div>
+          <div class="card">
+            <h4>Design & Creatives</h4>
+            <p class="muted">UX, UI, motion, and visual design short courses.</p>
+          </div>
+          <div class="card">
+            <h4>Business & Leadership</h4>
+            <p class="muted">Product management, marketing, and entrepreneurship.</p>
+          </div>
+        </div>
+        <p style="margin-top:12px"><a href="courses.html" class="btn btn-ghost">View All Courses</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div style="max-width:420px">
+        <div style="font-weight:700">BrightLearn</div>
+        <p class="muted">© <span id="year"></span> BrightLearn. All rights reserved.</p>
+        <p class="muted">Contact — hello@brightlearn.example | +254 700 000000</p>
+      </div>
+
+      <div style="display:flex;gap:24px;align-items:flex-start">
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Resources</div>
+          <div style="display:flex;flex-direction:column">
+            <a href="blog.html" class="muted">Blog</a>
+            <a href="faq.html" class="muted">Help Center</a>
+            <a href="careers.html" class="muted">Careers</a>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-weight:700;margin-bottom:8px">Follow us</div>
+          <div class="social">
+            <a href="#" aria-label="Twitter">Twitter</a>
+            <a href="#" aria-label="LinkedIn">LinkedIn</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

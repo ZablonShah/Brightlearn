@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Privacy & Terms — BrightLearn</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background: url('privavy.PNG') no-repeat center center fixed;
+      /* background: url('images/projectmanagement.PNG') no-repeat center center fixed; */
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Sticky Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #275EFE;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #275EFE;
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+      margin: 120px auto 80px;
+      padding: 40px;
+      max-width: 900px;
+      background-color: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #275EFE;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      margin-top: 24px;
+      color: #275EFE;
+    }
+
+    p.muted {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* Fixed Footer */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      padding: 10px 0;
+      font-size: 14px;
+      color: #555;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="logo">
+      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#275EFE,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">B</div>
+      <span>BrightLearn</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="privacy.html" style="color:#275EFE;">Privacy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Section -->
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="muted">At BrightLearn, we value your privacy and are committed to protecting your personal information. This policy outlines how we handle your data responsibly.</p>
+
+    <h3>Information We Collect</h3>
+    <p class="muted">We collect limited data, including account details, communication history, and course enrollment records. This data helps us improve your learning experience and support services.</p>
+
+    <h3>How We Use Your Data</h3>
+    <p class="muted">Your information is used for course access, progress tracking, communication, and updates related to your studies. We never sell or share personal data with third parties without consent.</p>
+
+    <h3>Security</h3>
+    <p class="muted">We employ industry-standard encryption and access control systems to keep your data safe and secure at all times.</p>
+
+    <h3>Your Rights</h3>
+    <p class="muted">You may request access, correction, or deletion of your data at any time by contacting <strong>privacy@brightlearn.example</strong>.</p>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> BrightLearn | Privacy & Terms
+  </footer>
+
+  <script>
+    // Set dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

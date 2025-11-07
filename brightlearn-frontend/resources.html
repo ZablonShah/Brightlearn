@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Resources — BrightLearn</title>
+
+  <style>
+    /* ----- GLOBAL STYLES ----- */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background: url('resources.PNG') no-repeat center center fixed;
+      /* 👇 To use your own image, replace the line above with this: */
+      /* background: url('images/projectmanagement.PNG') no-repeat center center fixed; */
+      background-size: cover;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ----- HEADER (Sticky Top) ----- */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: #275EFE;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #275EFE;
+    }
+
+    /* ----- MAIN CONTENT ----- */
+    main {
+      flex: 1;
+      margin: 120px auto 80px; /* space for header & footer */
+      padding: 40px;
+      max-width: 1000px;
+      background-color: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #275EFE;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    h4 {
+      color: #275EFE;
+      margin-bottom: 8px;
+    }
+
+    p.muted {
+      color: #555;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ----- FOOTER (Fixed Bottom) ----- */
+    footer {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      padding: 10px 0;
+      font-size: 14px;
+      color: #555;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Sticky Header -->
+  <header>
+    <div class="logo">
+      <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#275EFE,#06b6d4);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;">B</div>
+      <span>BrightLearn</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="resources.html" style="color:#275EFE;">Resources</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <h1>Study Resources</h1>
+    <div class="grid-3">
+      <div class="card">
+        <h4>Cheat Sheets</h4>
+        <p class="muted">Download quick reference sheets for key subjects to help you study efficiently.</p>
+      </div>
+
+      <div class="card">
+        <h4>Project Templates</h4>
+        <p class="muted">Access ready-to-use templates for assignments, coding tasks, and reports.</p>
+      </div>
+
+      <div class="card">
+        <h4>Career Guides</h4>
+        <p class="muted">Explore resources for resume writing, interview preparation, and tech careers.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fixed Footer -->
+  <footer>
+    © <span id="year"></span> BrightLearn | Learning Resources
+  </footer>
+
+  <script>
+    // Dynamic year update
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

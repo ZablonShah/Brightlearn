@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Course Detail — BrightLearn</title>
+  <style>
+    /* === Layout === */
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      color: #333;
+      background-image: url('course-detail.PNG'); /* 🔹 relative path */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+    }
+
+    /* === Header (Sticky Top) === */
+    header {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #275EFE, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+    }
+
+    nav a {
+      margin-right: 16px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #275EFE;
+    }
+
+    /* === Main Content === */
+    main {
+      flex: 1;
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #222;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    /* === Footer (Bottom of Page) === */
+    footer {
+      background: #111;
+      color: #eee;
+      padding: 20px 40px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    footer small {
+      color: #aaa;
+      font-size: 14px;
+    }
+
+    /* === Buttons === */
+    .btn {
+      background: #275EFE;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #1746cc;
+    }
+
+    /* === Utility === */
+    .muted {
+      color: #666;
+      font-size: 14px;
+    }
+
+    ul, ol {
+      padding-left: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🔹 HEADER SECTION -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <div>BrightLearn</div>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="about.html">About</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- 🔹 MAIN CONTENT -->
+  <main>
+    <div id="course-detail" class="card"></div>
+  </main>
+
+  <!-- 🔹 FOOTER SECTION -->
+  <footer>
+    <div style="font-weight:700;font-size:18px">BrightLearn</div>
+    <p>Empowering learners through knowledge and technology.</p>
+    <small>© <span id="year"></span> BrightLearn. All rights reserved.</small>
+  </footer>
+
+  <!-- === JavaScript === -->
+  <script>
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Helper to read query string
+    function qs(key) {
+      const p = new URLSearchParams(location.search);
+      return p.get(key);
+    }
+
+    // Example course rendering
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = qs('id') || 'cs-101';
+      const course = {
+        id: 'cs-101',
+        title: 'Introduction to Computer Science',
+        category: 'Technology',
+        length: '4 weeks',
+        level: 'Beginner',
+        price: 0,
+        thumbnail: 'images/course1.jpg'
+      };
+
+      const out = document.getElementById('course-detail');
+      out.innerHTML = `
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:18px">
+          <div>
+            <img src="${course.thumbnail}" alt="${course.title}" 
+              style="width:100%;height:360px;object-fit:cover;border-radius:8px">
+            <h1 style="margin-top:12px">${course.title}</h1>
+            <p class="muted">${course.category} • ${course.length} • ${course.level}</p>
+            <h3 style="margin-top:16px">What you'll learn</h3>
+            <ul class="muted">
+              <li>Core concepts and practical exercises</li>
+              <li>Project-based assignments</li>
+              <li>Portfolio-ready projects</li>
+            </ul>
+            <h3 style="margin-top:12px">Syllabus</h3>
+            <ol class="muted">
+              <li>Week 1 — Foundations</li>
+              <li>Week 2 — Hands-on labs</li>
+              <li>Week 3 — Project</li>
+            </ol>
+          </div>
+          <aside style="min-width:240px;background:#fff;padding:16px;border-radius:12px;box-shadow:0 4px 8px rgba(0,0,0,0.1)">
+            <div style="font-weight:700">${course.price === 0 ? 'Free' : '$' + course.price}</div>
+            <p class="muted" style="margin:6px 0">${course.length} • ${course.level}</p>
+            <button class="btn">Enroll now</button>
+            <div style="margin-top:12px" class="muted">Instructor: <strong>Lead Instructor</strong></div>
+          </aside>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
